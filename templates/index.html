@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel to Dashboard - Data Visualization Tool</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e67e22;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark);
+        }
+        
+        .brand-logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .brand-highlight {
+            color: var(--accent);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 5rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .upload-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 5px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        .upload-text {
+            margin-top: 1rem;
+            color: #6c757d;
+        }
+        
+        .features-container {
+            margin-bottom: 3rem;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+        
+        #loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .spinner {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid var(--secondary);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 2s linear infinite;
+            margin-bottom: 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading">
+        <div class="spinner"></div>
+        <p>Processing your file. Please wait...</p>
+    </div>
+
+    <header class="hero-section">
+        <div class="container text-center">
+            <h1 class="brand-logo">Excel to <span class="brand-highlight">Dashboard</span></h1>
+            <p class="lead">Transform your Excel data into stunning, interactive dashboards</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="upload-container">
+            <div class="row">
+                <div class="col-md-8 offset-md-2 text-center">
+                    <i class="fas fa-file-excel upload-icon"></i>
+                    <h2>Upload Your Excel File</h2>
+                    <p>Upload your Excel file to generate a comprehensive data dashboard with visualizations and insights.</p>
+                    
+                    <form id="upload-form" enctype="multipart/form-data">
+                        <div class="upload-area" id="drop-area">
+                            <input type="file" id="file-input" name="file" accept=".xlsx,.xls,.csv" style="display: none;">
+                            <div id="file-name">No file selected</div>
+                            <p class="upload-text">
+                                <i class="fas fa-cloud-upload-alt"></i> Drag & drop your file here or
+                                <button type="button" class="btn btn-primary" id="browse-btn">Browse Files</button>
+                            </p>
+                            <small class="text-muted">Supported formats: .xlsx, .xls, .csv</small>
+                        </div>
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg px-4" id="submit-btn" disabled>
+                                Generate Dashboard
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-container">
+            <div class="row text-center">
+                <h2 class="mb-4">Why Choose Our Excel Dashboard Generator?</h2>
+                
+                <div class="col-md-4">
+                    <i class="fas fa-chart-line feature-icon"></i>
+                    <h3>Automatic Visualizations</h3>
+                    <p>Smart algorithms identify the best chart types for your data and create beautiful visualizations.</p>
+                </div>
+                
+                <div class="col-md-4">
+                    <i class="fas fa-bolt feature-icon"></i>
+                    <h3>Instant Insights</h3>
+                    <p>Get key statistics, trends, and patterns in your data within seconds.</p>
+                </div>
+                
+                <div class="col-md-4">
+                    <i class="fas fa-user-tie feature-icon"></i>
+                    <h3>Professional Reports</h3>
+                    <p>Generate presentation-ready dashboards with interactive features.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>© 2024 Excel to Dashboard. All rights reserved.</p>
+            <p>Data Visualization Tool</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('upload-form');
+            const fileInput = document.getElementById('file-input');
+            const fileName = document.getElementById('file-name');
+            const browseBtn = document.getElementById('browse-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const dropArea = document.getElementById('drop-area');
+            const loading = document.getElementById('loading');
+
+            browseBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', function() {
+                if (fileInput.files.length > 0) {
+                    fileName.textContent = fileInput.files[0].name;
+                    submitBtn.disabled = false;
+                } else {
+                    fileName.textContent = 'No file selected';
+                    submitBtn.disabled = true;
+                }
+            });
+
+            // Drag and drop functionality
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+            });
+
+            function highlight() {
+                dropArea.classList.add('dragover');
+            }
+
+            function unhighlight() {
+                dropArea.classList.remove('dragover');
+            }
+
+            dropArea.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length > 0) {
+                    fileInput.files = files;
+                    fileName.textContent = files[0].name;
+                    submitBtn.disabled = false;
+                }
+            }
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                if (!fileInput.files.length) {
+                    alert('Please select a file to upload');
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+                
+                try {
+                    loading.style.display = 'flex';
+                    
+                    const response = await fetch('/upload/', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        window.location.href = `/dashboard/${data.analysis_id}`;
+                    } else {
+                        alert(data.detail || 'Error uploading file');
+                        loading.style.display = 'none';
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred while uploading the file');
+                    loading.style.display = 'none';
+                }
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
